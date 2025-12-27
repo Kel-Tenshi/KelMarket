@@ -1,0 +1,77 @@
+﻿<Window x:Class="KelMarket.DialogAddGame"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KelMarket"
+        mc:Ignorable="d"
+        ResizeMode="NoResize"
+        Background="#222222"
+        WindowStartupLocation="CenterOwner"
+        Title="Добавление игры" Height="600" Width="400">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="AUTO"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Border Style="{StaticResource BorderAroundText}" Margin="10">
+                <TextBlock Style="{StaticResource TitleStyle}"
+                           Text="Здесь вы можете создать профиль для вашей игры."
+                           FontSize="15"
+                           Margin="5,5,5,0"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"/>
+            </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Grid.Row="1">
+            <StackPanel>
+                <Label Content="Название" HorizontalContentAlignment="Center" Margin="10,0,10,5"/>
+                <TextBox Text="{Binding name, UpdateSourceTrigger=PropertyChanged}"  Margin="10,0,10,5" HorizontalContentAlignment="Center"/>
+
+                <Label Content="Издатель" HorizontalContentAlignment="Center" Margin="10,0,10,5"/>
+                <TextBox Text="{Binding publisher, UpdateSourceTrigger=PropertyChanged}" Margin="10,0,10,5" HorizontalContentAlignment="Center"/>
+
+                <Label Content="Краткое описание" HorizontalContentAlignment="Center" Margin="10,0,10,5"/>
+                <TextBox Text="{Binding description, UpdateSourceTrigger=PropertyChanged}" Margin="10,0,10,5" HorizontalContentAlignment="Center"/>
+                
+                <Label Content="Рейтинг" HorizontalContentAlignment="Center" Margin="10,0,10,5"/>
+                <TextBox Text="{Binding rating, UpdateSourceTrigger=PropertyChanged}" Margin="10,0,10,5" HorizontalContentAlignment="Center"/>
+                
+                <Label Content="Цена" HorizontalContentAlignment="Center" Margin="10,0,10,5"/>
+                <TextBox Text="{Binding price, UpdateSourceTrigger=PropertyChanged}" Margin="10,0,10,5" HorizontalContentAlignment="Center"/>
+
+                <Label Content="Превью" HorizontalContentAlignment="Center" Margin="10,0,10,5"/>
+                <Button Content="Открыть" Command="{Binding OpenFileImage}" Margin="10,0,10,0"/>
+                <Border Style="{StaticResource BorderAroundText}" Margin="5,2,5,5">
+                    <TextBlock Style="{StaticResource TitleStyle}"
+                       Text="Файл будет скопирован в папку с игрой."
+                       FontSize="9"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"/>
+                </Border>
+
+                <Border Style="{StaticResource BorderAroundText}" Margin="5,2,5,5">
+                    <TextBlock Style="{StaticResource TitleStyle}"
+                       Text="{Binding PathToImage, UpdateSourceTrigger=PropertyChanged}"
+                       FontSize="9"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"/>
+                </Border>
+                
+                <Label Content="Жанры" HorizontalContentAlignment="Center" Margin="10,0,10,5"/>
+                <TextBox Text="{Binding genres, UpdateSourceTrigger=PropertyChanged}" Margin="10,0,10,5" HorizontalContentAlignment="Center"/>
+
+                <Label Content="Подробное описание" HorizontalContentAlignment="Center" Margin="10,0,10,5"/>
+                <TextBox Text="{Binding detDescr, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Margin="10,0,10,5" HorizontalContentAlignment="Center" Height="auto" TextWrapping="Wrap"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="Создать" Margin="10,0,10,0" Click="Close_OK"/>
+                    <Button Grid.Column="2" Content="Отменить" Margin="10,0,10,0" Click="Close_Cancel"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

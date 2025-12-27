@@ -1,0 +1,118 @@
+﻿<Window x:Class="KelMarket.KelMessageBoxWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сообщение" 
+        Height="Auto" Width="400"
+        MinHeight="150"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True" 
+        Background="Transparent"
+        RenderTransformOrigin="0.5, 0.5">
+    <Window.RenderTransform>
+        <ScaleTransform ScaleX="1" ScaleY="1"/>
+    </Window.RenderTransform>
+
+    <Window.Resources>
+        <Storyboard x:Key="CloseWindowAnim">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                             To="0" Duration="0:0:0.2"/>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                             To="0.8" Duration="0:0:0.2"/>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                             To="0.8" Duration="0:0:0.2"/>
+        </Storyboard>
+    </Window.Resources>
+
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.3">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="0.8" To="1" Duration="0:0:0.3">
+                        <DoubleAnimation.EasingFunction>
+                            <BackEase EasingMode="EaseOut" Amplitude="0.3"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="0.8" To="1" Duration="0:0:0.3">
+                        <DoubleAnimation.EasingFunction>
+                            <BackEase EasingMode="EaseOut" Amplitude="0.3"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+
+    <Border x:Name="MainBorder"
+            Background="#222222"
+            BorderBrush="#584e5c"
+            BorderThickness="1"
+            CornerRadius="10"
+            Margin="5"> <Border.Effect>
+            <DropShadowEffect BlurRadius="20" Direction="-90" RenderingBias="Quality" ShadowDepth="5" Color="Black" Opacity="0.6"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" 
+                    Background="#333333" 
+                    CornerRadius="10,10,0,0" 
+                    MouseLeftButtonDown="DragWindow">
+                <TextBlock Style="{StaticResource TitleStyle}"
+                           x:Name="TxtTitle" 
+                           Text="Заголовок" 
+                           Foreground="#d9cfe3" 
+                           VerticalAlignment="Center" 
+                           Margin="15,0" 
+                           FontWeight="Bold"/>
+            </Border>
+
+            <Border Grid.Row="1" Margin="20" Padding="0,10,0,10">
+                <TextBlock Style="{StaticResource TitleStyle}"
+                           x:Name="TxtMessage" 
+                           Text="Текст сообщения..." 
+                           Foreground="White" 
+                           TextWrapping="Wrap" 
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"/>
+            </Border>
+
+            <StackPanel Grid.Row="2" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Center" 
+                        Margin="0,0,0,15">
+
+                <Button x:Name="BtnOK" Content="OK" Click="Btn_Click" 
+                        Visibility="Collapsed" Width="80" Margin="5"/>
+
+                <Button x:Name="BtnYes" Content="Да" Click="Btn_Click" 
+                        Visibility="Collapsed" Width="80" Margin="5"/>
+
+                <Button x:Name="BtnNo" Content="Нет" Click="Btn_Click" 
+                        Visibility="Collapsed" Width="80" Margin="5"/>
+
+                <Button x:Name="BtnCancel" Content="Отмена" Click="Btn_Click" 
+                        Visibility="Collapsed" Width="80" Margin="5"/>
+
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,81 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="#1A1A1A"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="#404040"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontFamily" Value="/Source/#Neuron"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="CaretBrush" Value="White"/>
+        <Setter Property="SelectionBrush" Value="#8B5CF6"/>
+        <Setter Property="SelectionOpacity" Value="0.3"/>
+
+        <!-- 1. ВАЖНО: Убираем стандартную красную рамку WPF -->
+        <Setter Property="Validation.ErrorTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <AdornedElementPlaceholder />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border x:Name="leftBorder"
+                                    Width="3" 
+                                    Background="Transparent" 
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="5,0,0,5"/>
+
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Padding="{TemplateBinding Padding}"
+                                          Background="Transparent"/>
+                        </Grid>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <!-- Фокус (стандартный фиолетовый) -->
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="#606060"/>
+                            <Setter TargetName="leftBorder" Property="Background" Value="#8B5CF6"/>
+                        </Trigger>
+
+                        <!-- Наведение -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="#8B5CF6"/>
+                        </Trigger>
+
+                        <!-- Недоступен -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="#252525"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="#353535"/>
+                            <Setter TargetName="PART_ContentHost" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+
+                        <!-- 2. ВАЖНО: Триггер ОШИБКИ (Validation.HasError) -->
+                        <Trigger Property="Validation.HasError" Value="True">
+
+                            <!-- Боковая полоска тоже становится цветом ошибки -->
+                            <Setter TargetName="border" Property="Background" Value="#3b000c"/>
+                            <Setter TargetName="leftBorder" Property="Background" Value="#ff0839"/>
+                            <Setter TargetName="leftBorder" Property="Width" Value="5"/>
+                            
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

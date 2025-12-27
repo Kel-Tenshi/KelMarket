@@ -1,0 +1,26 @@
+﻿<Application x:Class="KelMarket.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:KelMarket"
+             Startup="Application_Startup"
+             DispatcherUnhandledException="App_DispatcherUnhandledException"
+             ShutdownMode="OnLastWindowClose">
+    
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/ButtonS.xaml"/>
+                <ResourceDictionary Source="/Styles/LabelS.xaml"/>
+                <ResourceDictionary Source="/Styles/TextBoxS.xaml"/>
+                <ResourceDictionary Source="/Styles/ImageBorderS.xaml"/>
+                <ResourceDictionary Source="/Styles/ListBoxS.xaml"/>
+                <ResourceDictionary Source="/Styles/ScrollViewerS.xaml"/>
+                <ResourceDictionary Source="/Styles/TextBlockS.xaml"/>
+                <ResourceDictionary Source="/Styles/BorderS.xaml"/>
+                <ResourceDictionary Source="/Styles/ComboBoxS.xaml"/>
+                <ResourceDictionary Source="/Styles/PasswordBoxS.xaml"/>
+                <ResourceDictionary Source="/Styles/ToolTipS.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

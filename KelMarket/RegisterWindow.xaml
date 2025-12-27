@@ -1,0 +1,26 @@
+﻿<Window x:Class="KelMarket.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация" Height="450" Width="300"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#222222">
+    <StackPanel Margin="20" VerticalAlignment="Center">
+        <Label Content="Новый аккаунт" FontSize="18" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <Label Content="Логин:"/>
+        <TextBox x:Name="RegLogin" Margin="0,0,0,10" Padding="2"/>
+
+        <Label Content="Имя (отображаемое):"/>
+        <TextBox x:Name="RegName" Margin="0,0,0,10" Padding="2"/>
+
+        <Label Content="Пароль:"/>
+        <PasswordBox x:Name="RegPass" Margin="0,0,0,10" Padding="2"/>
+
+        <Label Content="Тип аккаунта:"/>
+        <ComboBox x:Name="RegRole" SelectedIndex="0" Margin="0,0,0,20">
+            <ComboBoxItem Content="Пользователь"/>
+            <ComboBoxItem Content="Администратор"/>
+        </ComboBox>
+
+        <Button Content="Создать" Click="BtnCreate_Click" Height="30" Margin="0,0,0,10"/>
+    </StackPanel>
+</Window>
